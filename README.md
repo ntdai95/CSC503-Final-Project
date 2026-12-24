@@ -6,7 +6,7 @@ This project was completed by a team of six for Data Mining (CSC 503) at the Uni
 
 ## Architecture
 
-Isolation Forest splits every row into two partitions before any model sees it: **normal** (inliers, ~85% of rows) and **outlier** (~5% contamination). Each partition gets its own specialists, an XGBoost family and a neural-network family, each in six variants (baseline, SMOTE, class-weighted, QELM-transformed, and Fairlearn-mitigated versions of the baseline and SMOTE models). SMOTE only applies to the normal partition, so on the outlier side its slot is filled by the non-SMOTE specialist instead.
+Isolation Forest splits every row into two partitions before any model sees it: **normal** (inliers, ~95% of rows) and **outlier** (~5% contamination). Each partition gets its own specialists, an XGBoost family and a neural-network family, each in six variants (baseline, SMOTE, class-weighted, QELM-transformed, and Fairlearn-mitigated versions of the baseline and SMOTE models). SMOTE only applies to the normal partition, so on the outlier side its slot is filled by the non-SMOTE specialist instead.
 
 At evaluation time this is a mixture of experts: every test row belongs to exactly one partition, so the all-data score for a model type is obtained by pooling the two specialists' raw predictions and scoring once on the pooled array, equivalent to summing their confusion matrices (`ensemble_evaluation.py`).
 
